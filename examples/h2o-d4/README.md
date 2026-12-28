@@ -1,6 +1,6 @@
 # H2O DFT-D4 Smoke Test
 
-Minimal single-point calculation (`IVDW = 13`) to verify that a GPU-accelerated VASP binary compiled with `dftd4-nvhpc-shim` loads `libdftd4bridge.so` and runs DFT-D4 dispersion correctly.
+Minimal single-point calculation (`IVDW = 13`) to verify that a GPU-accelerated VASP binary compiled with `dftd4_vasp_gpu-compilation-shim` loads `libdftd4bridge.so` and runs DFT-D4 dispersion correctly.
 
 > **Note:** `POTCAR` is proprietary VASP data and is **not** included in this repository. Generate it from your own licensed pseudopotential library.
 

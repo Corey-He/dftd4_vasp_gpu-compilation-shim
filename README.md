@@ -1,4 +1,4 @@
-# dftd4-nvhpc-shim
+# dftd4_vasp_gpu-compilation-shim
 
 **English** | [中文](README_zh.md)
 
@@ -66,7 +66,7 @@ Both compiler toolchains meet **only at the C ABI boundary** (`iso_c_binding` / 
 ## Repository Structure
 
 ```text
-dftd4-nvhpc-shim/
+dftd4_vasp_gpu-compilation-shim/
 ├── src/
 │   ├── dftd4_shim.f90           # nvfortran module `dftd4` forwarding to the C API
 │   └── dftd4_bridge.f90         # gfortran C-ABI bridge for functional parameter lookup
@@ -160,7 +160,7 @@ All 5 automated checks performed by `test_dftd4_shim.sh`:
 Add the snippet from [`examples/vasp/makefile.include.snippet`](examples/vasp/makefile.include.snippet) to the end of your GPU VASP `makefile.include`:
 
 ```make
-DFTD4_SHIM_ROOT ?= /path/to/dftd4-nvhpc-shim/shim_install
+DFTD4_SHIM_ROOT ?= /path/to/dftd4_vasp_gpu-compilation-shim/shim_install
 CPP_OPTIONS     += -DDFTD4
 INCS            += -I$(DFTD4_SHIM_ROOT)/include
 LLIBS           += -L$(DFTD4_SHIM_ROOT)/lib -ldftd4shim -ldftd4bridge \

@@ -5,7 +5,7 @@
 #   - `-gpu=cc70,cuda12.9` -> match your GPU compute capability & CUDA version
 #   - `VASP_TARGET_CPU`    -> match your host CPU (e.g., -tp zen3, -tp sapphirerapids)
 #   - `FFTW_ROOT`          -> set to your FFTW 3.x installation
-#   - `DFTD4_SHIM_ROOT`    -> set to your `dftd4-nvhpc-shim/shim_install` directory
+#   - `DFTD4_SHIM_ROOT`    -> set to your `dftd4_vasp_gpu-compilation-shim/shim_install` directory
 
 # Default precompiler options
 CPP_OPTIONS = -DHOST=\"LinuxNV\" \
@@ -82,7 +82,7 @@ FC  += -gpu=tripcount:host
 
 # DFT-D4 (GCC-built dftd4 3.7.0 + NVHPC shim)
 # Note: -ldftd4shim MUST come before -ldftd4bridge; do NOT add -ldftd4 or -lgfortran.
-DFTD4_SHIM_ROOT ?= /path/to/dftd4-nvhpc-shim/shim_install
+DFTD4_SHIM_ROOT ?= /path/to/dftd4_vasp_gpu-compilation-shim/shim_install
 CPP_OPTIONS     += -DDFTD4
 INCS            += -I$(DFTD4_SHIM_ROOT)/include
 LLIBS           += -L$(DFTD4_SHIM_ROOT)/lib -ldftd4shim -ldftd4bridge \

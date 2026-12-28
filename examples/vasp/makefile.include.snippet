@@ -12,7 +12,7 @@
 #     `<vasp_root>/lib/` and run:
 #       patchelf --set-rpath '$ORIGIN/../lib:<remaining rpath>' <vasp_root>/bin/vasp_std
 
-DFTD4_SHIM_ROOT ?= /path/to/dftd4-nvhpc-shim/shim_install
+DFTD4_SHIM_ROOT ?= /path/to/dftd4_vasp_gpu-compilation-shim/shim_install
 CPP_OPTIONS     += -DDFTD4
 INCS            += -I$(DFTD4_SHIM_ROOT)/include
 LLIBS           += -L$(DFTD4_SHIM_ROOT)/lib -ldftd4shim -ldftd4bridge \

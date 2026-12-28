@@ -1,4 +1,4 @@
-# dftd4-nvhpc-shim
+# dftd4_vasp_gpu-compilation-shim
 
 [English](README.md) | **中文**
 
@@ -66,7 +66,7 @@ VASP (nvfortran, -DDFTD4 -acc)
 ## 仓库目录结构
 
 ```text
-dftd4-nvhpc-shim/
+dftd4_vasp_gpu-compilation-shim/
 ├── src/
 │   ├── dftd4_shim.f90           # nvfortran 编译的 `dftd4` 模块（转调 C API）
 │   └── dftd4_bridge.f90         # gfortran 编译的 C ABI 桥接（按泛函名查阻尼参数）
@@ -161,7 +161,7 @@ module load fftw openmpi nvhpc   # 替换为所在集群的模块名
 将 [`examples/vasp/makefile.include.snippet`](examples/vasp/makefile.include.snippet) 粘贴到 GPU 版 VASP 的 `makefile.include` 末尾：
 
 ```make
-DFTD4_SHIM_ROOT ?= /path/to/dftd4-nvhpc-shim/shim_install
+DFTD4_SHIM_ROOT ?= /path/to/dftd4_vasp_gpu-compilation-shim/shim_install
 CPP_OPTIONS     += -DDFTD4
 INCS            += -I$(DFTD4_SHIM_ROOT)/include
 LLIBS           += -L$(DFTD4_SHIM_ROOT)/lib -ldftd4shim -ldftd4bridge \

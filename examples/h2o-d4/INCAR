@@ -1,4 +1,4 @@
-SYSTEM = H2O DFT-D4 smoke test (GPU VASP + dftd4-nvhpc-shim)
+SYSTEM = H2O DFT-D4 smoke test (GPU VASP + dftd4_vasp_gpu-compilation-shim)
 ENCUT  = 400
 PREC   = Normal
 ALGO   = Normal
