@@ -240,6 +240,11 @@ If you use DFT-D4 in your research, please cite the original papers:
 - Caldeweyher, E.; Ehlert, S.; Hansen, A.; Neugebauer, H.; Spicher, S.; Bannwarth, C.; Grimme, S. *J. Chem. Phys.* **2019**, *150*, 154122.
 - Caldeweyher, E.; Mewes, J.-M.; Ehlert, S.; Grimme, S. *Phys. Chem. Chem. Phys.* **2020**, *22*, 8499–8512.
 
+## Acknowledgments & AI Assistance
+
+- The shim, bridge, build scripts, and verification tests in this repository were developed with the assistance of the open-source AI model **DeepSeek**.
+- The organization, documentation, and packaging of this GitHub repository were also prepared with the assistance of AI tools.
+
 ## License
 
 - This repository (shim, bridge, scripts, tests, and templates) is licensed under the [MIT License](LICENSE).

@@ -241,6 +241,11 @@ VDW_A2 = 4.8069
 - Caldeweyher, E.; Ehlert, S.; Hansen, A.; Neugebauer, H.; Spicher, S.; Bannwarth, C.; Grimme, S. *J. Chem. Phys.* **2019**, *150*, 154122.
 - Caldeweyher, E.; Mewes, J.-M.; Ehlert, S.; Grimme, S. *Phys. Chem. Chem. Phys.* **2020**, *22*, 8499–8512.
 
+## 致谢与 AI 辅助说明
+
+- 本仓库中的垫片程序、桥接代码、构建与验证脚本借助开源 AI 模型 **DeepSeek** 协助完成。
+- 本 GitHub 仓库的结构整理、文档编写与发布打包同样借助了 AI 工具完成。
+
 ## 许可证
 
 - 本仓库（垫片源码、桥接代码、构建/测试脚本、算例与文档）采用 [MIT License](LICENSE)。
