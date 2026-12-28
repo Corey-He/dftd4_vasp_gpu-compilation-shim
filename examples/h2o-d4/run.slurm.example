@@ -1,0 +1,17 @@
+#!/bin/bash
+#SBATCH --job-name=D4smoke
+#SBATCH --partition=gpu
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --gpus-per-node=1
+#SBATCH --time=00:20:00
+#SBATCH --output=slurm-%j.out
+
+# Purge conflicting `cuda` modules before loading NVHPC if applicable on your cluster.
+module purge
+# Load your site's FFTW, HDF5 (if used), NVHPC-built OpenMPI, and NVHPC modules, e.g.:
+module load fftw openmpi nvhpc
+
+VASP_BIN=/path/to/vasp.6.5.1_withD4/bin/vasp_std
+
+mpirun -np "${SLURM_NTASKS}" "${VASP_BIN}"

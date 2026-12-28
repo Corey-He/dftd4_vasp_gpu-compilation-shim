@@ -1,0 +1,19 @@
+# ---------------------------------------------------------------------------
+# DFT-D4 (GCC-built dftd4 3.7.0 + NVHPC/nvfortran shim)
+# Paste this block at the bottom of your GPU VASP `makefile.include`.
+# ---------------------------------------------------------------------------
+# Notes:
+#   * `-ldftd4shim` MUST precede `-ldftd4bridge`.
+#   * Do NOT add `-ldftd4`, `-lgfortran`, or any gfortran `include/dftd4/gcc-*`
+#     path (those would conflict with the nvfortran `dftd4.mod` shim).
+#   * `-Wl,-rpath,...` lets VASP find `libdftd4bridge.so` without setting
+#     `LD_LIBRARY_PATH` at runtime.
+#   * For a relocatable shared install, copy `libdftd4bridge.so` into
+#     `<vasp_root>/lib/` and run:
+#       patchelf --set-rpath '$ORIGIN/../lib:<remaining rpath>' <vasp_root>/bin/vasp_std
+
+DFTD4_SHIM_ROOT ?= /path/to/dftd4-nvhpc-shim/shim_install
+CPP_OPTIONS     += -DDFTD4
+INCS            += -I$(DFTD4_SHIM_ROOT)/include
+LLIBS           += -L$(DFTD4_SHIM_ROOT)/lib -ldftd4shim -ldftd4bridge \
+                   -Wl,-rpath,$(DFTD4_SHIM_ROOT)/lib

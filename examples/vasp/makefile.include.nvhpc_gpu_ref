@@ -1,0 +1,89 @@
+# Reference `makefile.include` for GPU-accelerated VASP 6.5.1 (OpenACC)
+# compiled with NVHPC 25.7 + OpenMPI 5.0.10 + CUDA 12.9 + DFT-D4 shim.
+#
+# Adapt the following machine-specific lines before compiling:
+#   - `-gpu=cc70,cuda12.9` -> match your GPU compute capability & CUDA version
+#   - `VASP_TARGET_CPU`    -> match your host CPU (e.g., -tp zen3, -tp sapphirerapids)
+#   - `FFTW_ROOT`          -> set to your FFTW 3.x installation
+#   - `DFTD4_SHIM_ROOT`    -> set to your `dftd4-nvhpc-shim/shim_install` directory
+
+# Default precompiler options
+CPP_OPTIONS = -DHOST=\"LinuxNV\" \
+              -DMPI -DMPI_INPLACE -DMPI_BLOCK=8000 -Duse_collective \
+              -DscaLAPACK \
+              -DCACHE_SIZE=4000 \
+              -Davoidalloc \
+              -Dvasp6 \
+              -Dtbdyn \
+              -Dqd_emulate \
+              -Dfock_dblbuf \
+              -D_OPENMP \
+              -DACC_OFFLOAD \
+              -DNVCUDA \
+              -DUSENCCL
+
+CPP         = nvfortran -Mpreprocess -Mfree -Mextend -E $(CPP_OPTIONS) $*$(FUFFIX) > $*$(SUFFIX)
+
+# Match GPU compute capability (cc70=V100, cc80=A100, cc90=H100) and CUDA version
+CC          = mpicc  -acc -gpu=cc70,cuda12.9 -mp
+FC          = mpif90 -acc -gpu=cc70,cuda12.9 -mp
+FCL         = mpif90 -acc -gpu=cc70,cuda12.9 -mp -c++libs
+
+FREE        = -Mfree
+FFLAGS      = -Mbackslash -Mlarge_arrays
+OFLAG       = -fast
+DEBUG       = -Mfree -O0 -traceback
+
+LLIBS       = -cudalib=cublas,cusolver,cufft,nccl -cuda
+
+# Redefine the standard list of O1 and O2 objects
+SOURCE_O1  := pade_fit.o minimax_dependence.o
+SOURCE_O2  := pead.o
+
+# For what used to be vasp.5.lib
+CPP_LIB     = $(CPP)
+FC_LIB      = $(FC)
+CC_LIB      = $(CC)
+CFLAGS_LIB  = -O -w
+FFLAGS_LIB  = -O1 -Mfixed
+FREE_LIB    = $(FREE)
+
+OBJECTS_LIB = linpack_double.o
+
+# For the parser library
+CXX_PARS    = nvc++ --no_warnings
+
+# Target CPU architecture
+VASP_TARGET_CPU ?= -tp zen3
+FFLAGS     += $(VASP_TARGET_CPU)
+
+# Specify your NV HPC-SDK installation (auto-detected from nvfortran on PATH)
+NVROOT      = $(shell which nvfortran | awk -F /compilers/bin/nvfortran '{ print $$1 }')
+
+# Software emulation of quadruple precision (mandatory)
+QD         ?= $(NVROOT)/compilers/extras/qd
+LLIBS      += -L$(QD)/lib -lqdmod -lqd
+INCS       += -I$(QD)/include/qd
+
+# BLAS / LAPACK / ScaLAPACK (mandatory)
+BLAS        = -lblas
+LAPACK      = -llapack
+SCALAPACK   = -Mscalapack
+LLIBS      += $(SCALAPACK) $(LAPACK) $(BLAS)
+
+# FFTW (mandatory)
+FFTW_ROOT  ?= /path/to/your/fftw/installation
+LLIBS      += -L$(FFTW_ROOT)/lib -lfftw3 -lfftw3_omp
+INCS       += -I$(FFTW_ROOT)/include
+
+# Required for NV HPC-SDK > 25.1 when compiling VASP OpenACC kernels
+CC  += -gpu=tripcount:host
+FC  += -gpu=tripcount:host
+
+# DFT-D4 (GCC-built dftd4 3.7.0 + NVHPC shim)
+# Note: -ldftd4shim MUST come before -ldftd4bridge; do NOT add -ldftd4 or -lgfortran.
+DFTD4_SHIM_ROOT ?= /path/to/dftd4-nvhpc-shim/shim_install
+CPP_OPTIONS     += -DDFTD4
+INCS            += -I$(DFTD4_SHIM_ROOT)/include
+LLIBS           += -L$(DFTD4_SHIM_ROOT)/lib -ldftd4shim -ldftd4bridge \
+                   -Wl,-rpath,$(DFTD4_SHIM_ROOT)/lib
