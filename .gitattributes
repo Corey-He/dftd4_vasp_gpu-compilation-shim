@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.sh text eol=lf
+*.f90 text eol=lf
+*.c text eol=lf
+*.md text eol=lf
+makefile* text eol=lf
+INCAR text eol=lf
+POSCAR text eol=lf
+KPOINTS text eol=lf
+*.slurm* text eol=lf

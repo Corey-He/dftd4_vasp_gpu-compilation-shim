@@ -1,0 +1,46 @@
+# Build and install artifacts
+_build*/
+install_gcc/
+shim_install/
+third_party/
+.pytest-deps/
+
+# Compiled objects, modules, libraries, and test binaries
+*.o
+*.mod
+*.a
+*.so
+*.so.*
+test_dftd4_capi
+test_dftd4_shim
+test_dftd4_leak
+
+# Generated test outputs
+*.bohr
+*.gen
+*.dat
+
+# VASP proprietary inputs and runtime outputs
+POTCAR
+WAVECAR
+CHGCAR
+CHG
+OUTCAR
+OSZICAR
+vasprun.xml
+EIGENVAL
+DOSCAR
+PROCAR
+IBZKPT
+XDATCAR
+PCDAT
+REPORT
+slurm-*.out
+
+# OS / editor / Python temporary files
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+*.swp
+*~
